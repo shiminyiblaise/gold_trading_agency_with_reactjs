@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoGolda - Premium Gold & Minerals Trading</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/logo.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/images/logo.png" alt="YoGolda Logo" class="logo-img">
+                <span class="logo-text">YoGolda</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link" data-translate="nav.home">Home</a>
+                <a href="#admin-block" class="nav-link" data-translate="nav.admin">Administrative Block</a>
+                <a href="#services" class="nav-link" data-translate="nav.services">Our Services</a>
+                <a href="#buy-minerals" class="nav-link" data-translate="nav.buy">Buy Minerals</a>
+                <a href="#sell-minerals" class="nav-link" data-translate="nav.sell">Sell Minerals</a>
+                <a href="#join" class="nav-link" data-translate="nav.join">Join</a>
+                <a href="#about" class="nav-link" data-translate="nav.about">About Us</a>
+                <a href="#profile" class="nav-link" data-translate="nav.profile">Profile</a>
+                <a href="#notifications" class="nav-link" data-translate="nav.notifications">Notifications</a>
+            </div>
+            
+            <div class="nav-controls">
+                <select id="language-selector" class="language-selector">
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                </select>
+                <button id="theme-toggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="login-btn" onclick="showLoginModal()" data-translate="nav.login">Login</button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-translate="hero.title">Premium Gold & Minerals Trading</h1>
+            <p class="hero-subtitle" data-translate="hero.subtitle">Your trusted partner in precious metals and mineral commodities worldwide</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showSection('buy-minerals')" data-translate="hero.buy">Buy Minerals</button>
+                <button class="btn btn-secondary" onclick="showSection('sell-minerals')" data-translate="hero.sell">Sell Minerals</button>
+            </div>
+        </div>
+        
+        <!-- Featured Minerals -->
+        <div class="featured-minerals">
+            <h2 data-translate="featured.title">Featured Minerals</h2>
+            <div class="minerals-grid" id="featured-minerals-grid">
+                <!-- Minerals will be loaded dynamically -->
+            </div>
+        </div>
+        
+        <!-- Testimonials -->
+        <div class="testimonials">
+            <h2 data-translate="testimonials.title">What Our Clients Say</h2>
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p data-translate="testimonials.1">"YoGolda has been our trusted partner for gold trading for over 5 years. Their professionalism and reliability are unmatched."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Client">
+                            <div>
+                                <h4>John Smith</h4>
+                                <span>CEO, Golden Investments</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p data-translate="testimonials.2">"Excellent service and competitive prices. YoGolda made our mineral sourcing process seamless and efficient."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Client">
+                            <div>
+                                <h4>Maria Garcia</h4>
+                                <span>Director, Precious Metals Ltd</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p data-translate="testimonials.3">"The transparency and security of transactions with YoGolda gives us complete confidence in our business relationship."</p>
+                        <div class="testimonial-author">
+                            <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Client">
+                            <div>
+                                <h4>David Chen</h4>
+                                <span>Founder, Asia Minerals Group</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard -->
+    <section id="user-dashboard" class="section user-dashboard" style="display: none;">
+        <div class="dashboard-header">
+            <h2 data-translate="dashboard.title">Minerals Collection</h2>
+            <div class="dashboard-controls">
+                <input type="text" id="search-minerals" placeholder="Search minerals..." class="search-input">
+                <select id="filter-minerals" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="precious">Precious Metals</option>
+                    <option value="gems">Gemstones</option>
+                    <option value="industrial">Industrial Minerals</option>
+                </select>
+            </div>
+        </div>
+        <div class="minerals-grid" id="minerals-grid">
+            <!-- 36+ minerals will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Administrative Block -->
+    <section id="admin-block" class="section admin-block" style="display: none;">
+        <div class="container">
+            <h2 data-translate="admin.title">Administrative Block</h2>
+            <div class="admin-options">
+                <div class="admin-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3 data-translate="admin.contact">Contact Admin</h3>
+                    <p data-translate="admin.contact.desc">Send a message directly to our administration team</p>
+                    <button class="btn btn-primary" onclick="showContactForm()" data-translate="admin.contact.btn">Send Message</button>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-share-alt"></i>
+                    <h3 data-translate="admin.social">Social Media</h3>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com/yogolda" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/yogolda" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3 data-translate="admin.jobs">Job Applications</h3>
+                    <p data-translate="admin.jobs.desc">Submit your CV for career opportunities</p>
+                    <button class="btn btn-primary" onclick="showJobForm()" data-translate="admin.jobs.btn">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section services" style="display: none;">
+        <div class="container">
+            <h2 data-translate="services.title">Our Premium Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-coins"></i>
+                    <h3 data-translate="services.trading">Gold Trading</h3>
+                    <p data-translate="services.trading.desc">Professional gold trading services with competitive rates and secure transactions worldwide.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gem"></i>
+                    <h3 data-translate="services.gems">Gemstone Sourcing</h3>
+                    <p data-translate="services.gems.desc">Premium gemstone sourcing from certified mines with authenticity guarantees.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-industry"></i>
+                    <h3 data-translate="services.industrial">Industrial Minerals</h3>
+                    <p data-translate="services.industrial.desc">Bulk supply of industrial minerals for manufacturing and construction industries.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3 data-translate="services.certification">Certification Services</h3>
+                    <p data-translate="services.certification.desc">Professional mineral certification and quality assurance services.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3 data-translate="services.logistics">Global Logistics</h3>
+                    <p data-translate="services.logistics.desc">Secure worldwide shipping and logistics for all mineral commodities.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3 data-translate="services.consulting">Trading Consultation</h3>
+                    <p data-translate="services.consulting.desc">Expert consultation on mineral markets, pricing, and investment strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buy Minerals -->
+    <section id="buy-minerals" class="section buy-minerals" style="display: none;">
+        <div class="container">
+            <h2 data-translate="buy.title">Buy Minerals</h2>
+            <form id="buy-form" class="form-container">
+                <div class="form-group">
+                    <label data-translate="buy.name">Full Name</label>
+                    <input type="text" id="buy-name" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="buy.email">Email</label>
+                    <input type="email" id="buy-email" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="buy.country">Country</label>
+                    <select id="buy-country" required>
+                        <option value="">Select Country</option>
+                        <!-- Countries will be populated -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="buy.mineral">Mineral Type</label>
+                    <select id="buy-mineral" required>
+                        <option value="">Select Mineral</option>
+                        <option value="gold">Gold</option>
+                        <option value="silver">Silver</option>
+                        <option value="diamond">Diamond</option>
+                        <option value="platinum">Platinum</option>
+                        <option value="copper">Copper</option>
+                        <option value="iron">Iron Ore</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="buy.quantity">Quantity</label>
+                    <input type="number" id="buy-quantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="buy.payment">Payment Method</label>
+                    <select id="buy-payment" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="credit-card">Credit Card</option>
+                        <option value="bank-transfer">Bank Transfer</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="mobile-money">Mobile Money</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="buy.message">Message to Admin</label>
+                    <textarea id="buy-message" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-translate="buy.submit">Book Purchase</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Sell Minerals -->
+    <section id="sell-minerals" class="section sell-minerals" style="display: none;">
+        <div class="container">
+            <h2 data-translate="sell.title">Sell Minerals</h2>
+            <form id="sell-form" class="form-container">
+                <div class="form-group">
+                    <label data-translate="sell.name">Full Name</label>
+                    <input type="text" id="sell-name" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.email">Email</label>
+                    <input type="email" id="sell-email" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.country">Country</label>
+                    <select id="sell-country" required>
+                        <option value="">Select Country</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.mineral">Mineral Type</label>
+                    <select id="sell-mineral" required>
+                        <option value="">Select Mineral</option>
+                        <option value="gold">Gold</option>
+                        <option value="silver">Silver</option>
+                        <option value="diamond">Diamond</option>
+                        <option value="platinum">Platinum</option>
+                        <option value="copper">Copper</option>
+                        <option value="iron">Iron Ore</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.quantity">Quantity</label>
+                    <input type="number" id="sell-quantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.payment">Preferred Payment Method</label>
+                    <select id="sell-payment" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="credit-card">Credit Card</option>
+                        <option value="bank-transfer">Bank Transfer</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="mobile-money">Mobile Money</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.images">Upload Mineral Images</label>
+                    <input type="file" id="sell-images" multiple accept="image/*" required>
+                    <div id="image-preview" class="image-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="sell.message">Message to Admin</label>
+                    <textarea id="sell-message" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-translate="sell.submit">Submit for Review</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section id="join" class="section join" style="display: none;">
+        <div class="container">
+            <h2 data-translate="join.title">Join YoGolda</h2>
+            <div class="join-options">
+                <div class="join-card" onclick="showJoinForm('investor')">
+                    <i class="fas fa-chart-line"></i>
+                    <h3 data-translate="join.investor">Become an Investor</h3>
+                    <p data-translate="join.investor.desc">Invest in our growing mineral trading business</p>
+                </div>
+                <div class="join-card" onclick="showJoinForm('partner')">
+                    <i class="fas fa-handshake"></i>
+                    <h3 data-translate="join.partner">Business Partner</h3>
+                    <p data-translate="join.partner.desc">Partner with us for mutual business growth</p>
+                </div>
+                <div class="join-card" onclick="showJoinForm('sponsor')">
+                    <i class="fas fa-heart"></i>
+                    <h3 data-translate="join.sponsor">Sponsor</h3>
+                    <p data-translate="join.sponsor.desc">Support our mission and community initiatives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section about" style="display: none;">
+        <div class="container">
+            <h2 data-translate="about.title">About YoGolda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-translate="about.desc1">YoGolda is a premier gold and minerals trading company with over a decade of experience in the precious metals industry. We specialize in connecting buyers and sellers worldwide, ensuring secure, transparent, and profitable transactions.</p>
+                    <p data-translate="about.desc2">Our commitment to excellence, integrity, and customer satisfaction has made us a trusted partner for individuals, businesses, and institutions seeking reliable mineral trading services.</p>
+                </div>
+                <div class="team-section">
+                    <h3 data-translate="about.team">Our Team</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=200" alt="CEO">
+                            <h4>John Anderson</h4>
+                            <p>Chief Executive Officer</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200" alt="CTO">
+                            <h4>Sarah Johnson</h4>
+                            <p>Chief Trading Officer</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=200" alt="CFO">
+                            <h4>Michael Chen</h4>
+                            <p>Chief Financial Officer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile" class="section profile" style="display: none;">
+        <div class="container">
+            <h2 data-translate="profile.title">User Profile</h2>
+            <div class="profile-content">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Profile" id="profile-image">
+                        <button class="btn btn-secondary" onclick="changeProfileImage()" data-translate="profile.change.image">Change Photo</button>
+                    </div>
+                    <div class="profile-details">
+                        <h3 id="profile-name">John Doe</h3>
+                        <p id="profile-email">john.doe@example.com</p>
+                        <p id="profile-country">United States</p>
+                        <button class="btn btn-primary" onclick="editProfile()" data-translate="profile.edit">Edit Profile</button>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <h4>12</h4>
+                        <p data-translate="profile.purchases">Purchases</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>5</h4>
+                        <p data-translate="profile.sales">Sales</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>$45,000</h4>
+                        <p data-translate="profile.volume">Total Volume</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notifications -->
+    <section id="notifications" class="section notifications" style="display: none;">
+        <div class="container">
+            <h2 data-translate="notifications.title">Notifications</h2>
+            <div class="notifications-container" id="notifications-container">
+                <!-- Notifications will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showAuthTab('login')" data-translate="auth.login">Login</button>
+                    <button class="auth-tab" onclick="showAuthTab('signup')" data-translate="auth.signup">Sign Up</button>
+                    <button class="auth-tab" onclick="showAuthTab('forgot')" data-translate="auth.forgot">Forgot Password</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <h3 data-translate="auth.login.title">Login to Your Account</h3>
+                    <div class="form-group">
+                        <input type="text" id="login-username" placeholder="Username or Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="auth.login.btn">Login</button>
+                </form>
+                
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form">
+                    <h3 data-translate="auth.signup.title">Create New Account</h3>
+                    <div class="form-group">
+                        <input type="text" id="signup-fullname" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="signup-country" required>
+                            <option value="">Select Country</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="signup-phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="signup-dob" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signup-password" placeholder="Create Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="auth.signup.btn">Create Account</button>
+                </form>
+                
+                <!-- Forgot Password Form -->
+                <form id="forgot-form" class="auth-form">
+                    <h3 data-translate="auth.forgot.title">Reset Password</h3>
+                    <div class="form-group">
+                        <input type="email" id="forgot-email" placeholder="Enter your email" required>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="generateStrongPassword()" data-translate="auth.generate">Generate Strong Password</button>
+                    <div id="generated-password" class="generated-password"></div>
+                    <button type="submit" class="btn btn-primary" data-translate="auth.reset">Reset Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <div class="admin-sidebar">
+            <div class="admin-logo">
+                <img src="assets/images/logo.png" alt="YoGolda">
+                <h3>Admin Panel</h3>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" onclick="showAdminSection('dashboard')" class="admin-nav-link active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" onclick="showAdminSection('users')" class="admin-nav-link">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#" onclick="showAdminSection('activities')" class="admin-nav-link">
+                    <i class="fas fa-chart-line"></i> Activities
+                </a>
+                <a href="#" onclick="showAdminSection('messages')" class="admin-nav-link">
+                    <i class="fas fa-envelope"></i> Messages
+                </a>
+                <a href="#" onclick="showAdminSection('uploads')" class="admin-nav-link">
+                    <i class="fas fa-upload"></i> Uploads
+                </a>
+                <a href="#" onclick="showAdminSection('settings')" class="admin-nav-link">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="#" onclick="adminLogout()" class="admin-nav-link">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </nav>
+        </div>
+        
+        <div class="admin-main">
+            <div class="admin-header">
+                <h2 id="admin-section-title">Dashboard</h2>
+                <div class="admin-controls">
+                    <div class="datetime" id="admin-datetime"></div>
+                    <button id="admin-theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="admin-content" id="admin-content">
+                <!-- Admin content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/minerals-data.js"></script>
+    <script src="assets/js/countries.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
